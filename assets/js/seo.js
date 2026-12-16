@@ -11,7 +11,7 @@
   if (!D) return;
 
   var DAY = { sun: 'Sunday', mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday' };
-  var base = (D.seo && D.seo.url) || 'https://flame-house.surge.sh/';
+  var base = (D.seo && D.seo.url) || 'https://flamehouse.pages.dev/';
   var lang = (function () {
     try { if (localStorage.getItem('fh_lang') === 'en') return 'en'; } catch (e) {}
     return document.documentElement.lang === 'en' ? 'en' : 'ar';

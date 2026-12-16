@@ -52,7 +52,7 @@
 <script>
 (function () {
   var D = window.FH || {};
-  var site = ((D.seo || {}).url || 'https://flame-house.surge.sh/').replace(/\/$/, '');
+  var site = ((D.seo || {}).url || 'https://flamehouse.pages.dev/').replace(/\/$/, '');
   var phone = (D.contact || {}).phone || '';
   var cur = (D.order || {}).currency_ar || 'ج.م';
   var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };

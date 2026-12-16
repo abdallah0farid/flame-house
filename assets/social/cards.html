@@ -47,7 +47,7 @@
 (function () {
   var D = window.FH;
   var ids = ['shawarma-chicken', 'mixed-grill', 'crispy-bucket', 'burger-classic'];
-  var site = ((D.seo || {}).url || 'https://flame-house.surge.sh/').replace(/^https?:\/\//, '').replace(/\/$/, '');
+  var site = ((D.seo || {}).url || 'https://flamehouse.pages.dev/').replace(/^https?:\/\//, '').replace(/\/$/, '');
   var phone = (D.contact || {}).phone || '';
   var cur = (D.order || {}).currency_ar || 'ج.م';
   var money = function (n) { return (Math.round(Number(n) * 100) / 100).toLocaleString('en-US'); };

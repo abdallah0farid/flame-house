@@ -518,7 +518,7 @@ window.FH = {
      بيانات بتقراها جوجل (schema.org): المدينة والدولة ونوع الأكل ومدى الأسعار.
      عدّل المدينة لو العنوان اتحدد. */
   seo: {
-    url: "https://flame-house.surge.sh/",
+    url: "https://flamehouse.pages.dev/",
     city_ar: "القاهرة", city_en: "Cairo",
     region_ar: "القاهرة", region_en: "Cairo",
     country: "EG",

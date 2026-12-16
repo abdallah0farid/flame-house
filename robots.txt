@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://flame-house.surge.sh/sitemap.xml
+Sitemap: https://flamehouse.pages.dev/sitemap.xml
