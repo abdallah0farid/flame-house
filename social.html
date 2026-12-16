@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>كيت السوشيال — FLAME HOUSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  body{padding-bottom:60px}
+  .kit-head{max-width:1100px;margin:0 auto;padding:34px 20px 10px}
+  .kit-head h1{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);margin:0 0 8px}
+  .kit-head p{color:var(--muted);font-size:13.5px;line-height:1.8;margin:0 0 6px;max-width:70ch}
+  .kit-wrap{max-width:1100px;margin:0 auto;padding:18px 20px 0}
+  .kit-back{display:inline-block;margin-top:16px;color:var(--gold);font-size:13px;font-weight:800;text-decoration:none}
+  .kit__card img{aspect-ratio:1/1;object-fit:cover}
+  .kit__card--story img{aspect-ratio:9/16}
+</style>
+</head>
+<body>
+<header class="kit-head">
+  <h1>كيت السوشيال</h1>
+  <p>صور جاهزة للنشر على فيسبوك وانستجرام، بمقاس البوست (1080×1080) ومقاس الستوري (1080×1920). كل صورة فيها اسم الصنف وسعره ولينك الموقع ورقم المطعم.</p>
+  <p>اختار الصورة اللي تحبها واضغط «نزّل الصورة» وارفعها زي ما هي.</p>
+  <a class="kit-back" href="index.html">← رجوع للموقع</a>
+</header>
+
+<section class="kit-wrap">
+  <h2 style="font-size:15px;margin:10px 0 14px">بوست 1080×1080</h2>
+  <div class="kit__grid" id="kitPosts"></div>
+</section>
+
+<section class="kit-wrap" style="margin-top:34px">
+  <h2 style="font-size:15px;margin:10px 0 14px">ستوري 1080×1920</h2>
+  <div class="kit__grid" id="kitStories"></div>
+</section>
+
+<script>
+(function () {
+  var items = [
+    ['shawarma-chicken', 'شاورما فراخ عادي', '75 ج.م'],
+    ['mixed-grill', 'مشويات مشكلة', '280 ج.م'],
+    ['crispy-bucket', 'دلو كرسبي', '350 ج.م'],
+    ['burger-classic', 'كلاسيك برجر', '110 ج.م']
+  ];
+  function card(id, name, price, kind) {
+    var file = 'assets/social/flame-house-' + id + '-' + kind + '.png';
+    return '<figure class="kit__card' + (kind === 'story' ? ' kit__card--story' : '') + '" style="margin:0">' +
+      '<img src="' + file + '" alt="' + name + '" loading="lazy">' +
+      '<figcaption><b>' + name + '</b><span>' + price + ' · ' + (kind === 'story' ? 'ستوري 1080×1920' : 'بوست 1080×1080') + '</span>' +
+      '<a href="' + file + '" download="flame-house-' + id + '-' + kind + '.png">نزّل الصورة</a></figcaption></figure>';
+  }
+  document.getElementById('kitPosts').innerHTML = items.map(function (i) { return card(i[0], i[1], i[2], 'post'); }).join('');
+  document.getElementById('kitStories').innerHTML = items.map(function (i) { return card(i[0], i[1], i[2], 'story'); }).join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+/* ============================================================================
+   FLAME HOUSE — ORDERS PAGE (internal demo)
+   Uses the same tokens as the main site (assets/css/styles.css).
+   ========================================================================== */
+
+.orders-page{background:var(--ink);color:var(--cream);min-height:100vh;padding-top:var(--nav-h)}
+.orders-page .nav{background:rgba(8,8,10,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.orders-page .wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+
+/* ------------------------------------------------------------------ header */
+.op-head{
+  position:sticky;top:0;z-index:5;
+  background:rgba(10,10,12,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.op-head__in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.op-brand{display:inline-flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none}
+.op-brand svg{width:26px;height:26px}
+.op-brand b{font-family:var(--font-display);letter-spacing:.06em;font-size:17px;line-height:1}
+.op-brand i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.3em;color:var(--muted);margin-top:3px}
+.op-head__right{display:flex;align-items:center;gap:10px}
+.op-badge{
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;
+  color:var(--gold);background:rgba(255,209,102,.1);
+  border:1px solid rgba(255,209,102,.34);border-radius:999px;padding:5px 11px;white-space:nowrap;
+}
+.op-lang{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  font:inherit;font-size:12px;font-weight:800;color:var(--cream-dim);
+  background:rgba(255,255,255,.05);border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;
+}
+.op-lang:hover{color:var(--cream);border-color:rgba(255,255,255,.3)}
+
+/* ------------------------------------------------------------------- intro */
+.op-main{padding:34px 0 60px}
+.op-intro h1{font-family:var(--font-display);font-size:clamp(30px,5vw,44px);letter-spacing:.01em;margin-bottom:8px}
+.op-intro>p{color:var(--cream-dim);font-size:15px;max-width:62ch}
+.op-note{
+  display:flex;gap:10px;align-items:flex-start;margin-top:16px;
+  background:rgba(255,138,31,.08);border:1px solid rgba(255,138,31,.28);
+  border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--cream-dim);line-height:1.6;
+}
+.op-note svg{width:17px;height:17px;flex:0 0 auto;margin-top:2px;color:var(--orange)}
+
+/* ------------------------------------------------------------------- tools */
+.op-tools{display:flex;align-items:center;gap:12px;margin:22px 0 18px;flex-wrap:wrap}
+.op-search{
+  position:relative;flex:1 1 320px;
+}
+.op-search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+.op-search input{
+  width:100%;height:46px;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+  color:var(--cream);font:inherit;font-size:14px;
+  padding-inline:40px 14px;
+}
+.op-search input::placeholder{color:var(--muted)}
+.op-search input:focus{outline:none;border-color:rgba(255,138,31,.6);background:rgba(255,255,255,.06)}
+.op-count{font-size:13px;color:var(--muted);white-space:nowrap}
+
+/* ------------------------------------------------------------------- cards */
+.op-list{display:grid;gap:16px}
+.op-card{
+  background:linear-gradient(180deg,var(--surface),var(--ink-2));
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  overflow:hidden;
+}
+.op-card__head{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:13px 18px;border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.02);
+}
+.op-id{
+  font-family:var(--font-display);letter-spacing:.1em;font-size:15px;color:var(--gold);
+  background:rgba(255,209,102,.09);border:1px dashed rgba(255,209,102,.4);
+  border-radius:9px;padding:4px 10px;
+}
+.op-date{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.op-chip{
+  margin-inline-start:auto;font-size:11px;font-weight:700;color:var(--cream-dim);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px 10px;
+}
+.op-card__grid{display:grid;grid-template-columns:1.25fr .95fr}
+.op-block{padding:16px 18px}
+.op-block+.op-block{border-inline-start:1px solid var(--line)}
+.op-block h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:800}
+
+.op-items{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:9px}
+.op-items li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45}
+.op-items .q{color:var(--orange);font-weight:800;font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:24px}
+.op-items .n{flex:1 1 auto;color:var(--cream)}
+.op-items .n em{font-style:normal;color:var(--cream-dim);font-size:12.5px;display:block}
+.op-items .n small{display:block;color:var(--muted);font-size:12px}
+.op-items .p{color:var(--cream-dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.op-totals{display:grid;gap:7px;border-top:1px dashed var(--line-strong);padding-top:12px;margin:0}
+.op-totals>div{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--cream-dim)}
+.op-totals dt{display:flex;align-items:center;gap:8px}
+.op-totals dd{margin:0;font-variant-numeric:tabular-nums}
+.op-promo{
+  font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--gold);
+  background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.34);border-radius:6px;padding:1px 7px;
+}
+.op-totals .disc dd{color:var(--green)}
+.op-totals .total{margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.op-totals .total dt{color:var(--cream);font-weight:800}
+.op-totals .total dd{color:var(--gold);font-weight:800;font-size:16px}
+
+.op-cust{display:grid;gap:9px;font-size:13.5px}
+.op-cust p{margin:0;display:flex;gap:8px;color:var(--cream-dim);line-height:1.5}
+.op-cust b{color:var(--muted);font-weight:700;flex:0 0 74px;font-size:12.5px;padding-top:1px}
+.op-cust a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(255,209,102,.4)}
+.op-cust a:hover{color:var(--gold)}
+
+.op-empty{
+  border:1px dashed var(--line-strong);border-radius:var(--r-lg);
+  padding:44px 20px;text-align:center;color:var(--muted);font-size:14px;
+}
+
+/* ------------------------------------------------------------------ footer */
+.op-foot{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--muted);font-size:12.5px}
+.op-foot__in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.op-foot a{color:var(--cream-dim);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.op-foot a:hover{color:var(--gold)}
+
+/* ------------------------------------------------------------------ mobile */
+@media(max-width:760px){
+  .op-main{padding:24px 0 44px}
+  .op-card__grid{grid-template-columns:1fr}
+  .op-block+.op-block{border-inline-start:0;border-top:1px solid var(--line)}
+  .op-card__head{padding:10px 12px;gap:7px;flex-wrap:nowrap}
+  .op-block{padding:14px}
+  .op-id{font-size:12.5px;padding:3px 8px;letter-spacing:.07em;flex:0 0 auto}
+  .op-date{font-size:11px;flex:0 0 auto;white-space:nowrap}
+  .op-chip{
+    margin-inline-start:auto;flex:0 0 auto;
+    font-size:9.5px;padding:2px 7px;letter-spacing:0;white-space:nowrap;
+  }
+  .op-intro>p{font-size:14px}
+  .op-cust b{flex:0 0 64px}
+  .op-search{flex:1 1 100%}
+}
+@media(max-width:360px){
+  .op-chip{display:none}
+}
+
+/* -------------------------------------------------------------- token gate */
+.op-token{
+  margin:22px 0 4px;padding:22px;
+  background:linear-gradient(180deg,var(--surface),var(--ink-2));
+  border:1px solid var(--line-strong);border-radius:var(--r-lg);
+  max-width:520px;
+}
+.op-token h2{font-size:19px;margin-bottom:8px}
+.op-token>p{color:var(--cream-dim);font-size:13.5px;margin-bottom:14px}
+.op-token form{display:flex;gap:10px;flex-wrap:wrap}
+.op-token input{
+  flex:1 1 200px;height:44px;border-radius:11px;padding:0 13px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+  color:var(--cream);font:inherit;font-size:14px;
+}
+.op-token input:focus{outline:none;border-color:rgba(255,138,31,.6)}
+.op-token button{
+  height:44px;padding:0 20px;border-radius:11px;cursor:pointer;
+  font:inherit;font-weight:800;font-size:14px;color:#170a02;
+  background:linear-gradient(135deg,var(--gold),var(--orange));border:0;
+}
+.op-token button:hover{filter:brightness(1.06)}
+.op-token__err{color:#ff8a8a;font-size:13px;margin-top:12px}
+
+.op-empty p{margin:0 0 16px;max-width:46ch;margin-inline:auto}
+.op-empty__btn{
+  display:inline-block;padding:11px 22px;border-radius:11px;
+  font-weight:800;font-size:14px;color:#170a02;text-decoration:none;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+}
+.op-empty__btn:hover{filter:brightness(1.06)}
+
+/* current page in the nav, on this page only */
+.orders-page .nav__links a.is-active{color:var(--gold);font-weight:800}
+.orders-page .nav__links a.is-active::after{background:linear-gradient(90deg,var(--gold),var(--orange))}
+
+/* ------------------------------------------------------- "order again" CTA */
+.op-actions{
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;
+  padding:14px 18px;border-top:1px solid var(--line);
+}
+.op-again{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:999px;border:0;
+  font-size:13px;font-weight:800;line-height:1;color:#170a02;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  box-shadow:0 14px 30px -16px rgba(255,138,31,.8);
+  transition:filter .2s var(--ease),transform .2s var(--ease);
+}
+.op-again svg{width:15px;height:15px}
+.op-again:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.op-again:active{transform:translateY(0)}
+@media (max-width:640px){
+  .op-actions{padding:12px 14px}
+  .op-again{width:100%;justify-content:center;padding:12px 16px;font-size:13.5px}
+}
+
+/* ------------------------------------------------------------ rating prompt */
+.op-rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 2px;padding-top:12px;border-top:1px solid var(--line)}
+.op-rate__label{font-size:12px;font-weight:700;color:var(--muted)}
+.op-rate__stars{display:flex;gap:2px}
+.op-rate__star{
+  background:none;border:0;padding:2px 3px;font-size:19px;line-height:1;color:rgba(255,255,255,.22);
+  cursor:pointer;transition:color .2s,transform .2s;
+}
+.op-rate__star:hover{transform:translateY(-1px)}
+.op-rate__star.is-on{color:var(--gold)}
+html[data-theme="light"] .op-rate__star{color:rgba(26,18,10,.2)}
+html[data-theme="light"] .op-rate__star.is-on{color:#c08a1e}

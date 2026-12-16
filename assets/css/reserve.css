@@ -1,0 +1,66 @@
+/* ============================================================================
+   FLAME HOUSE — reservation page
+   ========================================================================== */
+body.rs-page{background:var(--ink)}
+/* الهيدر هنا مصمت زي صفحة الأوردرات: الكونتنت ما بيعديش تحته أبدًا */
+body.rs-page .nav{background:rgba(8,8,10,.96);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+
+.rs-main{padding-block:calc(var(--nav-h) + 34px) 90px;min-height:100dvh}
+.rs-head{max-width:660px;margin-bottom:30px}
+.rs-head h1{
+  font-family:var(--font-display);font-size:clamp(30px,5.4vw,52px);line-height:1.05;
+  margin:8px 0 10px;letter-spacing:.01em;
+}
+.rs-head p{color:var(--cream-dim);font-size:15px;margin:0}
+.rs-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start}
+.rs-card{
+  background:linear-gradient(165deg,var(--surface-2),var(--surface));border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:clamp(18px,3vw,26px);box-shadow:var(--shadow);
+}
+.rs-card h2{font-size:16px;margin:0 0 16px;font-weight:800}
+.rs-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rs-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.rs-note{font-size:12.5px;color:var(--muted);line-height:1.8;margin:14px 0 0}
+.rs-info{display:grid;gap:14px}
+.rs-info__item{display:flex;gap:11px;align-items:flex-start;font-size:14px}
+.rs-info__item svg{width:18px;height:18px;flex:none;color:var(--orange-soft);margin-top:3px}
+.rs-info__item b{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.rs-info__item p{margin:0;color:var(--cream)}
+.rs-info__item a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.rs-ok{display:grid;gap:12px;place-items:start}
+.rs-ok h2{color:var(--gold)}
+.rs-ok p{margin:0;font-size:14px;color:var(--cream-dim)}
+.rs-tag{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+  background:rgba(47,191,113,.12);border:1px solid rgba(47,191,113,.4);color:#8ef0b6;
+  padding:6px 12px;border-radius:999px;
+}
+/* الوقت بقى حر: input type=time بدل ليستة مواعيد */
+.rs-time{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.rs-errs{display:flex;flex-wrap:wrap;gap:2px 12px;min-height:14px;font-size:11.5px;color:#ff8090}
+.rs-errs .err{min-height:0;font-size:11.5px;color:#ff8090}
+.rs-hint{display:block;font-size:11.5px;color:var(--muted);margin:-2px 0 12px;line-height:1.7}
+.rs-range{
+  display:flex;align-items:center;gap:6px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  padding:3px 12px;transition:border-color .25s,box-shadow .25s;
+}
+.rs-range:focus-within{border-color:rgba(255,138,31,.55);box-shadow:0 0 0 3px rgba(255,138,31,.1)}
+.rs-range.is-bad{border-color:rgba(225,29,46,.7);box-shadow:0 0 0 3px rgba(225,29,46,.12)}
+.rs-range__cell{display:flex;align-items:center;gap:7px;flex:1;min-width:0}
+.rs-range__tag{font-size:11.5px;font-weight:700;color:var(--muted);flex:none}
+.rs-range__sep{color:var(--muted);flex:none;font-size:13px}
+.rs-range input[type=time]{
+  width:100%;min-width:0;background:transparent;border:0;border-radius:0;padding:9px 0;
+  font-size:14px;color:var(--cream);outline:none;font-variant-numeric:tabular-nums;
+}
+.rs-range input[type=time]:focus{border:0;box-shadow:none}
+.rs-sel{position:relative}
+.rs-sel select{appearance:none;padding-inline-end:34px}
+.rs-sel::after{content:"";position:absolute;inset-inline-end:14px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+@media (max-width:900px){ .rs-grid{grid-template-columns:minmax(0,1fr)} .rs-main{padding-top:calc(var(--nav-h) + 22px)} }
+@media (max-width:520px){ .rs-row{grid-template-columns:1fr} }
+.rs-sum-list{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--cream-dim)}
+.rs-sum-list li{display:flex;gap:6px;flex-wrap:wrap}
+.rs-sum-list b{color:var(--cream);font-weight:700}
+.rs-done .btn{margin-top:4px}

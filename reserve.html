@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>احجز طاولة — FLAME HOUSE</title>
+<meta name="description" content="احجز طاولتك في فليم هاوس: اختار اليوم والوقت وعدد الأفراد، وهنأكدلك الحجز على واتساب.">
+<link rel="canonical" href="https://flame-house.surge.sh/reserve.html">
+<meta property="og:title" content="احجز طاولة — FLAME HOUSE">
+<meta property="og:description" content="اختار اليوم والوقت وعدد الأفراد، وهنأكدلك الحجز على واتساب.">
+<meta property="og:image" content="https://flame-house.surge.sh/assets/img/og-flame-house.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0a0b">
+<script>try{if(localStorage.getItem('fh_theme_v1')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/reserve.css">
+</head>
+<body class="rs-page">
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="brand" aria-label="FLAME HOUSE">
+      <span class="brand__logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M32 6c5.5 11 16.5 17 16.5 29.5A16.5 16.5 0 1 1 15.5 35.5C15.5 23 26.5 17 32 6z" fill="url(#lg)"/><path d="M32 30c2.6 4.6 6.5 6.8 6.5 11.6a6.5 6.5 0 1 1-13 0C25.5 36.8 29.4 34.6 32 30z" fill="#1a1005"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset=".45" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e11d2e"/></linearGradient></defs></svg>
+      </span>
+      <span class="brand__type">
+        <b>FLAME HOUSE</b>
+        <i>GRILL &amp; SHAWARMA</i>
+      </span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#home" data-t="navHome">الرئيسية</a>
+      <a href="index.html#menu" data-t="navMenu">المنيو</a>
+      <a href="index.html#deals" data-t="navDeals">العروض</a>
+      <a href="index.html#gallery" data-t="navGallery">الصور</a>
+      <a href="index.html#contact" data-t="navContact">اتصل بنا</a>
+      <a href="reserve.html" class="is-active" aria-current="page" data-t="navReserve">احجز طاولة</a>
+      <a href="orders.html" class="nav__orders"><span data-t="navOrders">أوردراتك</span><span class="nav__orders-count" id="navOrdersCount" hidden>0</span></a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">
+        <span class="lang-switch__opt is-active" data-lang="ar">ع</span>
+        <span class="lang-switch__opt" data-lang="en">EN</span>
+      </button>
+      <a class="icon-btn cart-btn" id="cartBtn" href="index.html" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2l2.4 11.2A2 2 0 0 0 9.36 18h8.5a2 2 0 0 0 1.96-1.6L21 8H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-btn__count" id="cartCount" hidden>0</span>
+      </a>
+      <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap rs-main">
+  <div class="rs-head">
+    <p class="kicker" data-t="kicker">تعالى قعد معانا</p>
+    <h1 data-t="title">احجز طاولتك</h1>
+    <p data-t="sub">اختار اليوم والوقت وعدد الأفراد، وإحنا بنأكدلك الحجز على واتساب في دقايق.</p>
+  </div>
+
+  <div class="rs-grid">
+    <form class="rs-card" id="rsForm" novalidate>
+      <h2 data-t="formTitle">بيانات الحجز</h2>
+      <div class="banner rs-banner"><span aria-hidden="true">ⓘ</span><span><b data-t="demoTag">نسخة تجريبية</b> <span data-t="demoBanner">الموقع ده نموذج عرض. الحجز بيوصل على واتساب المطعم وبيتسجل في فورم صاحبه، والتأكيد بييجي من المطعم.</span></span></div>
+      <div class="rs-row">
+        <div class="field">
+          <label for="rsName" data-t="lName">الاسم</label>
+          <input id="rsName" type="text" autocomplete="name" data-tp="phName" placeholder="اسمك">
+          <span class="err" id="eName"></span>
+        </div>
+        <div class="field">
+          <label for="rsPhone" data-t="lPhone">رقم الموبايل</label>
+          <input id="rsPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
+          <span class="err" id="ePhone"></span>
+        </div>
+      </div>
+      <div class="rs-row">
+        <div class="field">
+          <label for="rsDate" data-t="lDate">التاريخ</label>
+          <input id="rsDate" type="date">
+          <span class="err" id="eDate"></span>
+        </div>
+        <div class="field">
+          <label for="rsGuests" data-t="lGuests">عدد الأفراد</label>
+          <div class="rs-sel"><select id="rsGuests"></select></div>
+        </div>
+      </div>
+      <div class="field">
+        <label data-t="lTimeRange">زمن الحجز</label>
+        <div class="rs-range">
+          <div class="rs-range__cell">
+            <span class="rs-range__tag" data-t="lTimeFrom">من</span>
+            <input id="rsTimeFrom" type="time" step="60" dir="ltr" class="rs-time" aria-label="من">
+          </div>
+          <span class="rs-range__sep" aria-hidden="true">—</span>
+          <div class="rs-range__cell">
+            <span class="rs-range__tag" data-t="lTimeTo">إلى</span>
+            <input id="rsTimeTo" type="time" step="60" dir="ltr" class="rs-time" aria-label="إلى">
+          </div>
+        </div>
+        <div class="rs-errs"><span class="err" id="eTimeFrom"></span><span class="err" id="eTimeTo"></span></div>
+        <p class="rs-hint" data-t="tHint">الحجز من 11:00 ص لـ 2:00 ص — اختار أي وقت بينهم</p>
+      </div>
+      <div class="field">
+        <label for="rsSeating" data-t="lSeating">مكان القعدة</label>
+        <div class="rs-sel"><select id="rsSeating"></select></div>
+      </div>
+      <div class="field">
+        <label for="rsNotes" data-t="lNotes">ملاحظات (اختياري)</label>
+        <textarea id="rsNotes" rows="2" data-tp="phNotes" placeholder="عيد ميلاد، ترابيزة بعيدة عن الباب..."></textarea>
+      </div>
+      <p class="err" id="rsErr" style="min-height:16px"></p>
+      <div class="rs-actions">
+        <button class="btn btn--primary" type="submit" id="rsSubmit">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+          <span data-t="submit">أكد الحجز</span>
+        </button>
+        <a class="btn btn--ghost" id="rsWa" href="#" target="_blank" rel="noopener"><span data-t="waAlt">احجز على واتساب</span></a>
+      </div>
+      <p class="rs-note" id="rsNote"></p>
+    </form>
+
+    <section class="rs-card rs-done" id="rsDone" hidden>
+      <div class="rs-ok">
+        <h2 data-t="doneTitle">الحجز جاهز يتبعت</h2>
+        <p data-t="doneSub">فتحنا واتساب في تاب جديد برسالة فيها كل تفاصيل الحجز. دوس إرسال هناك وهنأكدلك على طول. لو مفتحش، استخدم الزرار اللي تحت.</p>
+        <div id="rsSummary" class="rs-summary"></div>
+        <a class="btn btn--primary" id="rsWa2" href="#" target="_blank" rel="noopener" data-t="waSend">ابعت الحجز على واتساب</a>
+        <button class="btn btn--ghost" type="button" id="rsAgain" data-t="again">حجز تاني</button>
+      </div>
+    </section>
+
+    <aside class="rs-card">
+      <h2 data-t="infoTitle">معلومات تفيدك</h2>
+      <div class="rs-info">
+        <div class="rs-info__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.3V12l3.1 2"/></svg>
+          <div><b data-t="lHours">مواعيد العمل</b><p id="rsHours"></p></div>
+        </div>
+        <div class="rs-info__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.4 3.5h3.1l1.5 4-2 1.4a12.2 12.2 0 0 0 6.1 6.1l1.4-2 4 1.5v3.1a2 2 0 0 1-2.2 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.2z"/></svg>
+          <div><b data-t="lPhone">التليفون</b><p><a id="rsPhoneLink" href="#" dir="ltr"></a></p></div>
+        </div>
+        <div class="rs-info__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div><b data-t="lPlace">المكان</b><p id="rsAddress"></p></div>
+        </div>
+      </div>
+      <p class="rs-note" data-t="infoNote">الحجز بيوصلنا على واتساب، وبنأكدلك في خلال دقايق. لو الترابيزة مش متاحة هنقترحلك أقرب وقت.</p>
+      <a class="btn btn--ghost btn--sm" href="index.html#menu" style="margin-top:14px" data-t="seeMenu">شوف المنيو</a>
+    </aside>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/overrides.js"></script>
+<script src="assets/js/reserve.js"></script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
+</body>
+</html>

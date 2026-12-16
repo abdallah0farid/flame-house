@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>FLAME HOUSE — social cards (build)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b0b0d;font-family:"Cairo",sans-serif}
+  .card{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#241208 0%,#0b0b0d 60%,#000 100%);color:#f7f1e6;display:flex;flex-direction:column}
+  .card--post{width:1080px;height:1080px}
+  .card--story{width:1080px;height:1920px}
+  .glow{position:absolute;width:900px;height:900px;border-radius:50%;filter:blur(120px);opacity:.45;
+    background:radial-gradient(circle,#ff8a1f,transparent 65%);top:-320px;inset-inline-start:-200px}
+  .glow2{position:absolute;width:700px;height:700px;border-radius:50%;filter:blur(110px);opacity:.3;
+    background:radial-gradient(circle,#e11d2e,transparent 65%);bottom:-260px;inset-inline-end:-180px}
+  .top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:52px 64px 0;z-index:2}
+  .wordmark{font-family:"Anton",sans-serif;font-size:52px;letter-spacing:.04em;line-height:1;
+    background:linear-gradient(100deg,#ffd166,#fff6e2 40%,#ff8a1f 75%,#e11d2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{font-size:19px;letter-spacing:.34em;color:#cfc7ba;margin-top:8px}
+  .phone{font-size:22px;font-weight:700;color:#ffd166;direction:ltr}
+  .photo{position:relative;z-index:2;margin:44px 64px 0;border-radius:36px;overflow:hidden;
+    border:1px solid rgba(255,209,102,.35);box-shadow:0 40px 90px -40px #000;background:#120c08}
+  .card--post .photo{height:520px}
+  .card--story .photo{height:1240px}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .body{position:relative;z-index:2;margin-top:auto;padding:0 64px 64px}
+  .name{font-size:62px;font-weight:900;line-height:1.15;margin:0}
+  .card--story .name{font-size:74px}
+  .sub{font-family:"Anton",sans-serif;font-size:26px;letter-spacing:.22em;color:#9a938a;margin-top:10px}
+  .price{display:inline-flex;align-items:baseline;gap:14px;margin-top:22px}
+  .price b{font-family:"Anton",sans-serif;font-size:78px;line-height:1;
+    background:linear-gradient(100deg,#ffd166,#ff8a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .price s{font-size:30px;color:#8a837a}
+  .price span{font-size:30px;color:#cfc7ba}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:34px;
+    border-top:1px solid rgba(255,255,255,.14);padding-top:24px;font-size:24px;color:#cfc7ba}
+  .foot b{color:#ffd166;font-weight:800}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="../js/data.js"></script>
+<script>
+(function () {
+  var D = window.FH;
+  var ids = ['shawarma-chicken', 'mixed-grill', 'crispy-bucket', 'burger-classic'];
+  var site = ((D.seo || {}).url || 'https://flame-house.surge.sh/').replace(/^https?:\/\//, '').replace(/\/$/, '');
+  var phone = (D.contact || {}).phone || '';
+  var cur = (D.order || {}).currency_ar || 'ج.م';
+  var money = function (n) { return (Math.round(Number(n) * 100) / 100).toLocaleString('en-US'); };
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
+  var stage = document.getElementById('stage');
+
+  ids.forEach(function (id) {
+    var p = (D.products || []).filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    ['post', 'story'].forEach(function (kind) {
+      var el = document.createElement('div');
+      el.className = 'card card--' + kind;
+      el.setAttribute('data-id', id + '-' + kind);
+      el.innerHTML =
+        '<div class="glow"></div><div class="glow2"></div>' +
+        '<div class="top"><div><div class="wordmark">' + esc((D.brand || {}).name_en || 'FLAME HOUSE') + '</div>' +
+          '<div class="tag">' + esc((D.brand || {}).tagline_en || '') + '</div></div>' +
+          '<div class="phone">' + esc(phone) + '</div></div>' +
+        '<div class="photo"><img src="../../' + esc(p.img) + '" alt=""></div>' +
+        '<div class="body"><h2 class="name">' + esc(p.ar || p.en) + '</h2>' +
+          '<div class="sub">' + esc(String(p.en || '').toUpperCase()) + '</div>' +
+          '<div class="price">' + (p.oldPrice && p.oldPrice > p.price ? '<s>' + money(p.oldPrice) + '</s>' : '') +
+            '<b>' + money(p.price) + '</b><span>' + esc(cur) + '</span></div>' +
+          '<div class="foot"><span>اطلب من <b>' + esc(site) + '</b></span><span>' + esc(phone) + '</span></div>' +
+        '</div>';
+      stage.appendChild(el);
+    });
+  });
+})();
+</script>
+</body>
+</html>
